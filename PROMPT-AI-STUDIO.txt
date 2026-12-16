@@ -1,0 +1,7 @@
+Hãy mở và chạy dự án quản lý giáo dục Trường Tiểu học và Trung học cơ sở Lê Văn Hiến mà tôi vừa nhập từ GitHub. Tiếp tục phát triển trực tiếp trên mã nguồn hiện có. Trả lời tôi bằng tiếng Việt.
+
+Trong lần đầu, hãy đọc README.md, package.json, vite.config.ts, src và server. Dùng React, Vite, TypeScript và Node.js 22.13 trở lên, ưu tiên Node.js 24. Cài thư viện bằng npm ci, kiểm tra bằng npm test và npm run build, sau đó chạy npm run dev và mở Preview. Giữ nguyên API /api/portal trong cấu hình Vite. Chỉ sửa lỗi cần thiết để chạy dự án, giải thích ngắn gọn tệp nào đã thay đổi.
+
+Giữ nguyên logo, ảnh, hai dòng tên Sở và tên trường, toàn bộ giao diện tiếng Việt và ba lựa chọn Điểm trường chính, Điểm trường 1, Điểm trường 2. Kiểm tra bằng nút Dùng tài khoản mẫu. Xác nhận có thể chuyển điểm trường, mở sổ đầu bài, lưu một tiết bằng dữ liệu giả lập, kiểm tra thống kê, xuất CSV và đăng xuất. Kiểm tra hiển thị trên cả máy tính và điện thoại.
+
+Giữ lại các chức năng quản lý lớp, học sinh, giáo viên, lịch, thông báo, kế hoạch giáo dục và kho học liệu. Giữ dữ liệu mẫu tách biệt với dữ liệu tài khoản riêng. Chưa cần thêm dịch vụ trả phí, kết nối dữ liệu thật hay xuất bản công khai. Khi ứng dụng chạy được, hãy tóm tắt kết quả kiểm tra và chờ yêu cầu chỉnh sửa tiếp theo của tôi.
