@@ -1,0 +1,841 @@
+@import "./inside.css";
+:root {
+  --ink: #10274b;
+  --text: #243857;
+  --mute: #62738c;
+  --blue: #115dde;
+  --darkblue: #0b409b;
+  --line: #d5dfec;
+  --soft: #edf4ff;
+  font-family: "Be Vietnam Pro", Arial, sans-serif;
+  font-synthesis: none;
+  color: var(--ink);
+  background: #f4f7fc;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+figure {
+  margin: 0;
+}
+body {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    box-shadow 0.18s;
+}
+button:disabled,
+select:disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #66adff;
+  outline-offset: 3px;
+}
+button,
+button svg,
+svg {
+  flex-shrink: 0;
+}
+a,
+.link {
+  color: var(--blue);
+}
+a:hover,
+.link:hover {
+  text-decoration: underline;
+}
+svg {
+  vertical-align: middle;
+  stroke-width: 1.8;
+}
+button svg {
+  vertical-align: middle;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #8a9ab2;
+}
+label {
+  display: block;
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: #1a2c49;
+}
+.seal {
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+.access {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #eff7ff linear-gradient(#eff8ff73, #f4faff44) center/cover
+    no-repeat;
+  position: relative;
+  isolation: isolate;
+  padding: clamp(28px, 5vh, 70px) 4.7% clamp(24px, 4vh, 56px);
+}
+.access:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #f3f9ff66 0%, #f3f9ff38 55%, #f3f9ff33 100%),
+    url(/valley.webp) center/100% 100% no-repeat;
+  z-index: -1;
+}
+.branding {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 21px;
+  margin-bottom: clamp(29px, 4.5vh, 54px);
+  color: #0a3985;
+}
+.branding .seal {
+  width: clamp(74px, 6.4vw, 92px);
+  box-shadow: 0 3px 9px #1b4d9a12;
+}
+.branding p {
+  font-size: clamp(1rem, 1.32vw, 1.22rem);
+  font-weight: 600;
+  letter-spacing: 0.026em;
+  margin-bottom: 6px;
+  color: #28558c;
+}
+.branding h1 {
+  font-size: clamp(1.2rem, 1.89vw, 1.78rem);
+  font-weight: 800;
+  letter-spacing: -0.017em;
+  line-height: 1.36;
+}
+.loginbox {
+  width: min(1136px, 100%);
+  border-radius: 26px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 55% 45%;
+  background: white;
+  box-shadow:
+    0 24px 66px rgba(23, 62, 123, 0.135),
+    0 4px 13px #1c47800a;
+}
+.gallery {
+  isolation: isolate;
+  position: relative;
+  background: #1d598d;
+  color: white;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+}
+.gallery img,
+.gallery:after {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.gallery img {
+  object-fit: cover;
+  object-position: 50% 46%;
+  opacity: 0;
+  transition: opacity 0.48s;
+}
+.gallery img.campusPhoto {
+  object-position: 74% center;
+}
+.gallery img.current {
+  opacity: 1;
+}
+.gallery:after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    transparent 49%,
+    #072a5f0e 56%,
+    #041e46ad 75%,
+    #031c44ed 100%
+  );
+}
+.caption {
+  width: 100%;
+  padding: 0 6.25% 5%;
+}
+.caption h2 {
+  font-size: clamp(1.65rem, 2.52vw, 2.22rem);
+  letter-spacing: -0.036em;
+  font-weight: 700;
+  line-height: 1.25;
+  text-shadow: 0 1px 4px #0002;
+}
+.caption p,
+.gallerybar,
+.slidebuttons,
+.dots,
+.remember,
+.remember label,
+.try,
+.access footer,
+.access footer button,
+.primary,
+.secondary,
+.icon,
+.modalheader,
+.tip b {
+  display: flex;
+  align-items: center;
+}
+.caption p {
+  margin-top: 12px;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #f1f6ff;
+}
+.gallerybar {
+  justify-content: space-between;
+  margin-top: 26px;
+}
+.slidebuttons {
+  gap: 10px;
+}
+.slidebuttons button {
+  width: 38px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff96;
+  background: #ffffff1e;
+  border-radius: 50%;
+}
+.slidebuttons button svg {
+  width: 20px;
+}
+.slidebuttons button:hover {
+  background: #ffffff4f;
+}
+.dots {
+  gap: 7px;
+}
+.dots button {
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+.dots button:after {
+  content: "";
+  height: 7px;
+  border-radius: 10px;
+  background: #ffffff82;
+  width: 7px;
+  transition: 0.25s;
+}
+.dots button[aria-pressed="true"]:after {
+  width: 28px;
+  background: white;
+}
+.login {
+  padding: clamp(36px, 5.5vh, 56px) 10.45% clamp(31px, 4.8vh, 48px);
+}
+.login h2 {
+  font-size: 2.125rem;
+  line-height: 1.3;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  color: #0b2752;
+}
+.greeting {
+  color: var(--mute);
+  font-size: 0.975rem;
+  margin-top: 6px;
+}
+.login form {
+  margin-top: clamp(23px, 3.3vh, 35px);
+}
+.field + .field {
+  margin-top: clamp(16px, 2.25vh, 23px);
+}
+.field label {
+  margin-bottom: 8px;
+}
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: #7588a5;
+  font-size: 0.96rem;
+}
+.control > svg {
+  position: absolute;
+  pointer-events: none;
+  width: 20px;
+  height: 20px;
+  left: 16px;
+}
+.control .icon {
+  position: absolute;
+  right: 5px;
+}
+.control > .end {
+  right: 16px;
+  left: auto;
+  color: #40587a;
+  width: 18px;
+}
+input:not([type="checkbox"]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+  padding: 10px 13px;
+  border: 1px solid #cfdae8;
+  border-radius: 10px;
+  outline: 0;
+  background-color: white;
+  font-size: 0.95rem;
+  color: var(--text);
+  font-weight: 400;
+  transition:
+    border-color 0.17s,
+    box-shadow 0.17s;
+}
+select {
+  appearance: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23465f7f' stroke-linecap='round' stroke-width='1.8' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 12px center/18px;
+  padding-right: 35px;
+}
+.control select,
+.control input:not([type="checkbox"]) {
+  padding-left: 47px;
+  padding-right: 44px;
+  background-image: none;
+  height: 51px;
+  border-radius: 11px;
+}
+.control select {
+  font-weight: 500;
+}
+input:not([type="checkbox"]):focus,
+select:focus,
+textarea:focus {
+  border-color: #478aff;
+  box-shadow: 0 0 0 3.5px #3778f515;
+}
+.control:focus-within > svg {
+  color: var(--blue);
+}
+.icon {
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  color: #667b98;
+}
+.icon svg {
+  width: 20px;
+  height: 20px;
+}
+.icon:hover {
+  color: var(--blue);
+  background: var(--soft);
+}
+.remember {
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 21px 0 24px;
+  font-size: 0.89rem;
+}
+.remember label {
+  gap: 9px;
+  font-weight: 400;
+  font-size: inherit;
+  cursor: pointer;
+  color: #364962;
+}
+.remember input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--blue);
+  margin: 0;
+  cursor: pointer;
+}
+.link {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.primary,
+.secondary {
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.925rem;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  line-height: 1.4;
+}
+.primary {
+  color: white;
+  background: var(--blue);
+  box-shadow: 0 4px 9px #125bd518;
+}
+.primary:hover {
+  background: #084ec7;
+  box-shadow: 0 5px 14px #125bd52b;
+}
+.secondary {
+  border: 1px solid var(--line);
+  background: white;
+}
+.secondary:hover {
+  background: #f1f6ff;
+  color: var(--blue);
+}
+.submit {
+  width: 100%;
+  min-height: 53px;
+  font-size: 1.05rem;
+  border-radius: 11px;
+  box-shadow: 0 6px 14px #0d5ae22b;
+  background: linear-gradient(108deg, #1768ed, #1054d5);
+}
+.try {
+  font-size: 0.9rem;
+  gap: 8px;
+  font-weight: 500;
+  margin: 21px auto 0;
+  color: #3a5d8e;
+  justify-content: center;
+}
+.try:hover,
+.access footer button:hover {
+  color: var(--blue);
+}
+.access footer {
+  margin-top: clamp(25px, 4vh, 44px);
+  justify-content: center;
+  color: #41607f;
+  gap: 20px;
+  font-size: 0.875rem;
+}
+.access footer i {
+  height: 15px;
+  width: 1px;
+  background: #96abc4;
+}
+.access footer button {
+  gap: 7px;
+  font-weight: 500;
+  color: #274f7c;
+}
+dialog {
+  border: 0;
+  padding: 0;
+  border-radius: 20px;
+  color: var(--ink);
+  width: min(470px, 92vw);
+  max-height: 90dvh;
+  box-shadow: 0 16px 90px #06265830;
+}
+dialog::backdrop {
+  background: #0a203d6b;
+  backdrop-filter: blur(3px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.modalinner {
+  padding: 26px;
+}
+.modalheader {
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.modalheader h2 {
+  font-size: 1.3rem;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+.stack {
+  display: grid;
+  gap: 17px;
+  font-size: 0.925rem;
+}
+.stack p,
+.stack small {
+  color: var(--mute);
+  line-height: 1.65;
+}
+.stack small {
+  font-size: 0.8rem;
+}
+.stack label > * {
+  margin-top: 7px;
+}
+.tip {
+  border-radius: 14px;
+  background: #edf5ff;
+  padding: 17px;
+  display: grid;
+  gap: 9px;
+}
+.tip b {
+  gap: 10px;
+}
+.tip strong {
+  color: #143971;
+  user-select: all;
+}
+.tip .link {
+  justify-self: start;
+}
+.error,
+.stack .error {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #b12a38;
+  background: #fff1f1;
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+.login .error {
+  margin: -8px 0 14px;
+}
+@media (min-width: 901px) and (max-height: 815px) {
+  .access {
+    padding-top: 28px;
+    padding-bottom: 22px;
+  }
+  .branding {
+    margin-bottom: 26px;
+  }
+  .branding .seal {
+    width: 73px;
+  }
+  .login {
+    padding-block: 30px;
+  }
+  .field + .field {
+    margin-top: 14px;
+  }
+  .login form {
+    margin-top: 20px;
+  }
+  .remember {
+    margin: 17px 0 20px;
+  }
+  .try {
+    margin-top: 17px;
+  }
+  .access footer {
+    margin-top: 24px;
+  }
+  .control input:not([type="checkbox"]),
+  .control select {
+    height: 48px;
+  }
+  .caption {
+    padding-bottom: 4.5%;
+  }
+  .gallerybar {
+    margin-top: 18px;
+  }
+}
+@media (max-width: 1100px) {
+  .access {
+    padding-inline: 4%;
+  }
+  .loginbox {
+    grid-template-columns: 52% 48%;
+  }
+  .login {
+    padding-inline: 8.4%;
+  }
+  .branding {
+    gap: 16px;
+  }
+  .caption h2 {
+    font-size: 2.6vw;
+  }
+}
+@media (max-width: 900px) {
+  .access {
+    padding: 28px 18px;
+    justify-content: flex-start;
+  }
+  .branding {
+    margin-bottom: 24px;
+    max-width: 660px;
+    text-align: center;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .branding h1 {
+    font-size: 1.19rem;
+    line-height: 1.42;
+    text-wrap: balance;
+  }
+  .branding p {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+  }
+  .branding .seal {
+    width: 68px;
+  }
+  .loginbox {
+    width: min(560px, 100%);
+    display: flex;
+    flex-direction: column;
+    border-radius: 21px;
+  }
+  .gallery {
+    aspect-ratio: 2/1;
+  }
+  .gallery img {
+    object-position: 50% 57%;
+  }
+  .gallery img.campusPhoto {
+    object-position: center 62%;
+  }
+  .gallery:after {
+    background: linear-gradient(180deg, transparent 47%, #08204bea 100%);
+  }
+  .caption {
+    padding: 0 6% 4%;
+  }
+  .caption h2 {
+    font-size: 1.43rem;
+  }
+  .caption p {
+    font-size: 0.85rem;
+    margin-top: 5px;
+    gap: 6px;
+  }
+  .caption svg {
+    width: 16px;
+  }
+  .gallerybar {
+    position: absolute;
+    right: 5%;
+    bottom: 7%;
+    margin: 0;
+  }
+  .slidebuttons {
+    gap: 7px;
+  }
+  .slidebuttons button {
+    width: 32px;
+  }
+  .dots {
+    display: none;
+  }
+  .login {
+    padding: 29px 8%;
+  }
+  .login h2 {
+    font-size: 1.75rem;
+  }
+  .login form {
+    margin-top: 22px;
+  }
+  .field + .field {
+    margin-top: 16px;
+  }
+  .remember {
+    margin: 19px 0 22px;
+  }
+  .access:before {
+    background-size:
+      cover,
+      auto 100%;
+    background-position: bottom center;
+  }
+  .access footer {
+    font-size: 0.81rem;
+    gap: 14px;
+  }
+  .control input:not([type="checkbox"]),
+  .control select {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 540px) {
+  .access {
+    padding: 20px 14px 26px;
+  }
+  .branding {
+    gap: 10px;
+    margin-bottom: 17px;
+  }
+  .branding .seal {
+    width: 58px;
+  }
+  .branding p {
+    font-size: clamp(0.66rem, 2.83vw, 0.8rem);
+    letter-spacing: 0;
+  }
+  .branding h1 {
+    font-size: clamp(0.92rem, 4.2vw, 1.12rem);
+    line-height: 1.4;
+  }
+  .login {
+    padding: 24px 6.5%;
+  }
+  .gallery {
+    aspect-ratio: 1.83;
+  }
+  .caption h2 {
+    font-size: clamp(1rem, 4.9vw, 1.28rem);
+  }
+  .caption p {
+    font-size: 0.81rem;
+  }
+  .caption {
+    padding-bottom: 14px;
+  }
+  .gallerybar {
+    bottom: 10px;
+  }
+  .slidebuttons button {
+    width: 29px;
+  }
+  .gallery img {
+    object-position: 50% 53%;
+  }
+  .login form {
+    margin-top: 20px;
+  }
+  .login h2 {
+    font-size: 1.6rem;
+  }
+  .greeting {
+    font-size: 0.916rem;
+  }
+  .control input:not([type="checkbox"]),
+  .control select {
+    height: 48px;
+  }
+  .remember,
+  .remember .link {
+    font-size: 0.85rem;
+  }
+  .remember label {
+    gap: 6px;
+  }
+  .try {
+    margin-top: 17px;
+  }
+  .access footer {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .access footer i {
+    display: none;
+  }
+  .modalinner {
+    padding: 20px;
+  }
+  .submit {
+    min-height: 49px;
+  }
+}
+@media (max-width: 365px) {
+  .remember,
+  .remember .link {
+    font-size: 0.785rem;
+  }
+  .login {
+    padding-inline: 5%;
+  }
+  .branding p {
+    font-size: 0.63rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (max-width: 540px) {
+  .branding h1 span {
+    display: block;
+  }
+  .access {
+    padding-top: 15px;
+  }
+  .branding .seal {
+    width: 50px;
+  }
+  .branding {
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .gallery {
+    aspect-ratio: 2.1;
+  }
+  .gallery img {
+    object-position: 50% 55%;
+  }
+  .login {
+    padding-block: 19px;
+  }
+  .field + .field {
+    margin-top: 13px;
+  }
+  .remember {
+    margin-block: 16px;
+  }
+  .login form {
+    margin-top: 14px;
+  }
+  .field label {
+    margin-bottom: 6px;
+  }
+  .try {
+    margin-top: 14px;
+  }
+  .gallery:after {
+    background: linear-gradient(transparent 47%, #08204bec 100%);
+  }
+}
